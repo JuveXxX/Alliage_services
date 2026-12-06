@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Demande de devis | Alliage Services Congo{% endblock %}
+
+{% block content %}
+<section class="bg-slate-50 py-12">
+  <div class="mx-auto max-w-4xl px-4">
+    <h1 class="text-center text-4xl font-bold">Demande de <span class="text-accent">devis</span></h1>
+    <p class="mt-2 text-center text-night/70">Décrivez votre projet, nous vous proposerons une solution adaptée.</p>
+
+    <form method="post" class="mt-10 space-y-6">
+      {% csrf_token %}
+      <div class="hidden" aria-hidden="true">{{ form.website }}</div>
+
+      {% if form.errors %}
+      <p class="rounded-md bg-red-50 p-3 text-sm text-red-700">Certains champs sont à corriger, voir ci-dessous.</p>
+      {% endif %}
+
+      <!-- Informations du client -->
+      <fieldset class="rounded-xl bg-white p-6 shadow-sm">
+        <legend class="mb-4 flex items-center gap-2 text-lg font-semibold">
+          <i class="fa-solid fa-user text-accent"></i> Informations du client
+        </legend>
+        <div class="grid gap-4 md:grid-cols-2">
+          {% include "components/field.html" with field=form.company %}
+          {% include "components/field.html" with field=form.contact_name %}
+          {% include "components/field.html" with field=form.phone %}
+          {% include "components/field.html" with field=form.email %}
+          {% include "components/field.html" with field=form.address %}
+          {% include "components/field.html" with field=form.work_location %}
+        </div>
+      </fieldset>
+
+      <!-- Services souhaités -->
+      <fieldset class="rounded-xl bg-white p-6 shadow-sm">
+        <legend class="mb-4 flex items-center gap-2 text-lg font-semibold">
+          <i class="fa-solid fa-gear text-accent"></i> Services souhaités <span class="text-accent">*</span>
+        </legend>
+        <div class="grid gap-3 sm:grid-cols-2">
+          {% for checkbox in form.services %}
+          <label class="flex items-center gap-3 text-sm">
+            {{ checkbox.tag }} {{ checkbox.choice_label }}
+          </label>
+          {% endfor %}
+        </div>
+        {% for error in form.services.errors %}<p class="mt-2 text-xs text-red-600">{{ error }}</p>{% endfor %}
+      </fieldset>
+
+      <!-- Votre projet -->
+      <fieldset class="rounded-xl bg-white p-6 shadow-sm">
+        <legend class="mb-4 flex items-center gap-2 text-lg font-semibold">
+          <i class="fa-solid fa-file-lines text-accent"></i> Votre projet
+        </legend>
+        <div class="space-y-4">
+          {% include "components/field.html" with field=form.description %}
+          <div class="grid gap-4 md:grid-cols-2">
+            {% include "components/field.html" with field=form.delay %}
+            <div>
+              <label for="{{ form.budget.id_for_label }}" class="mb-1 block text-sm font-medium">Budget estimatif (facultatif)</label>
+              <div class="relative">
+                {{ form.budget }}
+                <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-500">FCFA</span>
+              </div>
+              {% for error in form.budget.errors %}<p class="mt-1 text-xs text-red-600">{{ error }}</p>{% endfor %}
+            </div>
+          </div>
+          {% include "components/field.html" with field=form.notes %}
+        </div>
+
+        <div class="mt-6 flex items-start gap-3 rounded-lg bg-violet/10 p-4 text-sm">
+          <i class="fa-solid fa-shield-heart mt-0.5 text-xl text-violet"></i>
+          <div><p class="font-semibold text-violet">Notre engagement</p>
+          <p class="text-night/80">Une proposition technique et financière adaptée à vos besoins.</p></div>
+        </div>
+      </fieldset>
+
+      <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
+        <p class="text-xs text-night/60"><i class="fa-solid fa-circle-info mr-1"></i>Les champs marqués d'une * sont obligatoires.</p>
+        <button type="submit" class="rounded-md bg-night px-8 py-3 font-medium text-white hover:bg-violet">
+          <i class="fa-solid fa-paper-plane mr-2"></i>Envoyer ma demande
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

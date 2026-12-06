@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Nos services | Alliage Services Congo{% endblock %}
+
+{% block content %}
+<section class="bg-night py-16 text-center text-white">
+  <h1 class="text-4xl font-bold">Nos <span class="text-accent">services</span></h1>
+  <p class="mx-auto mt-3 max-w-xl text-white/80">Une offre multiservices pour répondre à tous vos besoins, avec professionnalisme et proximité.</p>
+</section>
+<section class="py-14">
+  <div class="mx-auto grid max-w-7xl gap-5 px-4 sm:grid-cols-2 lg:grid-cols-3">
+    {% for s in services %}
+    <a href="{% url 'services:detail' s.slug %}" class="rounded-xl bg-slate-50 p-6 transition hover:-translate-y-1 hover:shadow-md">
+      <i class="{{ s.icon }} text-3xl text-accent"></i>
+      <h2 class="mt-3 text-lg font-semibold">{{ s.title }}</h2>
+      <p class="mt-1 text-sm text-night/70">{{ s.summary }}</p>
+      <span class="mt-3 inline-block text-sm font-medium text-accent">Découvrir <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

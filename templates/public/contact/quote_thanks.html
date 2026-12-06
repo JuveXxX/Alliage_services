@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Demande envoyée | Alliage Services Congo{% endblock %}
+
+{% block content %}
+<section class="py-24 text-center">
+  <div class="mx-auto max-w-xl px-4">
+    <i class="fa-solid fa-circle-check text-5xl text-accent"></i>
+    <h1 class="mt-5 text-3xl font-bold">Merci, votre demande est <span class="text-accent">bien envoyée</span></h1>
+    <p class="mt-3 text-night/70">Notre équipe l'étudie et revient vers vous rapidement avec une proposition adaptée.</p>
+    <a href="{% url 'core:home' %}" class="mt-8 inline-block rounded-md bg-night px-6 py-3 font-medium text-white hover:bg-violet">Retour à l'accueil</a>
+  </div>
+</section>
+{% endblock %}

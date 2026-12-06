@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}{{ service.title }} | Alliage Services Congo{% endblock %}
+{% block meta_description %}{{ service.summary }}{% endblock %}
+
+{% block content %}
+<!-- Bandeau -->
+<section class="relative overflow-hidden bg-night text-white">
+  <div class="absolute inset-0 bg-linear-to-br from-night via-night to-violet/60"></div>
+  {% if service.hero_image %}
+  <img src="{{ service.hero_image.url }}" alt="" class="absolute inset-y-0 right-0 hidden h-full w-3/5 object-cover md:block">
+  <div class="absolute inset-0 hidden bg-linear-to-r from-night via-night/70 to-transparent md:block"></div>
+  {% endif %}
+  <div class="relative mx-auto max-w-7xl px-4 py-12 md:py-20">
+    <nav class="text-xs text-white/70">
+      <a href="{% url 'core:home' %}" class="hover:text-white">Accueil</a> &rsaquo;
+      <a href="{% url 'services:list' %}" class="hover:text-white">Nos services</a> &rsaquo;
+      <span class="text-accent">{{ service.title }}</span>
+    </nav>
+    <div class="mt-8 max-w-xl">
+      <p class="text-sm font-semibold uppercase tracking-widest text-accent">{{ service.title }}</p>
+      <h1 class="mt-3 text-4xl font-bold leading-tight md:text-5xl">{{ service.tagline|default:service.title }}</h1>
+      <p class="mt-5 text-lg text-white/90">{{ service.hero_text }}</p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#" class="rounded-md bg-accent px-6 py-3 font-medium hover:opacity-90">Demander un devis <i class="fa-solid fa-arrow-right ml-1"></i></a>
+        <a href="{% url 'contact:quote' %}?service={{ service.slug }}" class="rounded-md border border-white/80 px-6 py-3 font-medium hover:bg-white/10">Parler de mon projet</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Enjeux -->
+{% if service.benefits.all %}
+<section class="bg-white py-12">
+  <div class="mx-auto max-w-7xl px-4">
+    {% if service.benefits_title %}
+    <h2 class="text-center text-3xl font-bold">{{ service.benefits_parts.0 }} <span class="text-accent">{{ service.benefits_parts.1 }}</span></h2>
+    {% endif %}
+    <div class="mt-8 grid gap-6 md:grid-cols-3 md:divide-x md:divide-slate-200">
+      {% for b in service.benefits.all %}
+      <div class="flex items-start gap-4 md:px-8">
+        <i class="{{ b.icon }} text-3xl text-accent"></i>
+        <div><h3 class="font-semibold">{{ b.title }}</h3><p class="text-sm text-night/70">{{ b.description }}</p></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Prestations -->
+{% if service.subservices.all %}
+<section class="bg-slate-50 py-14">
+  <div class="mx-auto max-w-7xl px-4">
+    <h2 class="text-center text-3xl font-bold">
+      {% if service.solutions_title %}{{ service.solutions_parts.0 }} <span class="text-accent">{{ service.solutions_parts.1 }}</span>
+      {% else %}Nos <span class="text-accent">prestations</span>{% endif %}
+    </h2>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {% for sub in service.subservices.all %}
+      <article class="overflow-hidden rounded-xl bg-white shadow-sm">
+        {% if sub.image %}
+        <img src="{{ sub.image.url }}" alt="{{ sub.title }}" loading="lazy" class="h-40 w-full object-cover">
+        {% else %}
+        <div class="h-40 bg-linear-to-br from-night to-violet"></div>
+        {% endif %}
+        <div class="p-5">
+          <h3 class="font-semibold">{{ sub.title }}</h3>
+          <p class="mt-1 text-sm text-night/70">{{ sub.description }}</p>
+          <a href="#" class="mt-3 inline-block text-sm font-medium text-accent">En savoir plus <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Méthode -->
+{% if service.steps.all %}
+<section class="bg-white py-14">
+  <div class="mx-auto max-w-7xl px-4">
+    <h2 class="text-center text-3xl font-bold">Un accompagnement <span class="text-accent">à chaque étape</span></h2>
+    <div class="mt-10 flex flex-col gap-8 md:flex-row">
+      {% for step in service.steps.all %}
+      <div class="flex-1 text-center">
+        <span class="mx-auto grid h-14 w-14 place-items-center rounded-full border border-slate-200 text-xl text-accent shadow-sm">
+          <i class="{{ step.icon }}"></i></span>
+        <p class="mt-3 font-semibold"><span class="text-accent">{{ forloop.counter|stringformat:"02d" }}</span> {{ step.title }}</p>
+        <p class="mt-1 text-sm text-night/70">{{ step.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Environnements -->
+{% if service.environments.all %}
+<section class="bg-slate-50 py-14">
+  <div class="mx-auto max-w-7xl px-4">
+    <h2 class="text-center text-3xl font-bold">Des solutions pour <span class="text-accent">chaque environnement</span></h2>
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {% for env in service.environments.all %}
+      <article>
+        {% if env.image %}
+        <img src="{{ env.image.url }}" alt="{{ env.title }}" loading="lazy" class="h-44 w-full rounded-xl object-cover">
+        {% else %}
+        <div class="h-44 rounded-xl bg-linear-to-br from-night to-violet"></div>
+        {% endif %}
+        <h3 class="mt-3 font-semibold">{{ env.title }}</h3>
+        <p class="text-sm text-night/70">{{ env.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- FAQ -->
+{% if service.faqs.all %}
+<section class="bg-white py-14">
+  <div class="mx-auto max-w-3xl px-4">
+    <h2 class="text-center text-3xl font-bold">Vos questions, <span class="text-accent">nos réponses</span></h2>
+    <div class="mt-8 space-y-3">
+      {% for f in service.faqs.all %}
+      <details class="group rounded-lg border border-slate-200 p-4">
+        <summary class="flex cursor-pointer list-none items-center justify-between font-medium">
+          {{ f.question }}<i class="fa-solid fa-chevron-down text-xs transition group-open:rotate-180"></i>
+        </summary>
+        <p class="mt-2 text-sm text-night/70">{{ f.answer }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Bandeau final -->
+<section class="bg-linear-to-r from-violet via-violet to-night text-white">
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 py-10 md:flex-row">
+    <div>
+      <h2 class="text-3xl font-bold">{{ service.cta_title|default:"Parlons de votre projet" }}</h2>
+      <p class="mt-1 text-sm text-white/90">{{ service.cta_text|default:"Une équipe à votre écoute pour étudier vos besoins et vous proposer la meilleure solution." }}</p>
+    </div>
+    <a href="{% url 'contact:quote' %}" class="rounded-md bg-accent px-6 py-3 font-medium hover:opacity-90">Demander un devis <i class="fa-solid fa-arrow-right ml-1"></i></a>
+  </div>
+</section>
+{% endblock %}
