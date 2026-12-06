@@ -1,5 +1,10 @@
 from django.contrib import admin
-from .models import Service, SubService, ProcessStep, Benefit, Environment, FAQ
+from .models import (Service, SubService, ProcessStep, Benefit,
+                     Environment, FAQ, ChecklistItem)
+
+class ChecklistInline(admin.TabularInline):
+    model = ChecklistItem
+    extra = 1
 
 
 class BenefitInline(admin.TabularInline):
@@ -28,4 +33,4 @@ class ServiceAdmin(admin.ModelAdmin):
     list_display = ("title", "order", "show_on_home", "is_active")
     list_editable = ("order", "show_on_home", "is_active")
     prepopulated_fields = {"slug": ("title",)}
-    inlines = [BenefitInline, SubServiceInline, ProcessStepInline, EnvironmentInline, FAQInline]
+    inlines = [ChecklistInline, BenefitInline, SubServiceInline, ProcessStepInline, EnvironmentInline, FAQInline]

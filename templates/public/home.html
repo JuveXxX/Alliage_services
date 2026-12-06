@@ -13,7 +13,7 @@
          class="group absolute inset-0 flex items-center opacity-0 pointer-events-none transition-opacity duration-700 data-[active=true]:opacity-100 data-[active=true]:pointer-events-auto">
       <div class="absolute inset-0 bg-linear-to-br from-night via-night to-violet/60"></div>
       <img src="{% static 'images/hero.jpg' %}" alt="" fetchpriority="high"
-           class="absolute inset-0 h-full w-full object-cover opacity-30 transition-transform duration-[9000ms] ease-out group-data-[active=true]:scale-105 md:left-auto md:w-3/5 md:opacity-100">
+        class="absolute inset-y-0 right-0 h-full w-full object-cover opacity-30 transition-transform duration-[9000ms] ease-out group-data-[active=true]:scale-105 md:w-[68%] md:opacity-100 md:[mask-image:linear-gradient(to_right,transparent,#000_35%)]">
       <div class="absolute inset-0 hidden bg-linear-to-r from-night via-night/70 to-transparent md:block"></div>
       <div class="relative mx-auto w-full max-w-7xl px-4 py-16">
         <div class="max-w-xl">
@@ -26,7 +26,7 @@
           <div class="mt-8 flex flex-wrap gap-4">
             <a href="{% url 'contact:quote' %}" class="group/btn rounded-md bg-accent px-6 py-3 font-medium hover:opacity-90">
               Demander un devis <i class="fa-solid fa-arrow-right ml-1 inline-block transition group-hover/btn:translate-x-1"></i></a>
-            <a href="#domaines" class="rounded-md border border-white/80 px-6 py-3 font-medium hover:bg-white/10">Découvrir nos services</a>
+            <a href="{% url 'services:list' %}" class="rounded-md border border-white/80 px-6 py-3 font-medium hover:bg-white/10">Découvrir nos services</a>
           </div>
         </div>
       </div>
@@ -39,12 +39,16 @@
          class="group absolute inset-0 flex items-center opacity-0 pointer-events-none transition-opacity duration-700 data-[active=true]:opacity-100 data-[active=true]:pointer-events-auto">
       <div class="absolute inset-0 bg-linear-to-br from-night via-night to-violet/60"></div>
       <img src="{{ s.hero_image.url }}" alt="" loading="lazy"
-           class="absolute inset-0 h-full w-full object-cover opacity-30 transition-transform duration-[9000ms] ease-out group-data-[active=true]:scale-105 md:left-auto md:w-3/5 md:opacity-100">
+        class="absolute inset-y-0 right-0 h-full w-full object-cover opacity-30 transition-transform duration-[9000ms] ease-out group-data-[active=true]:scale-105 md:w-[68%] md:opacity-100 md:[mask-image:linear-gradient(to_right,transparent,#000_35%)]">
       <div class="absolute inset-0 hidden bg-linear-to-r from-night via-night/70 to-transparent md:block"></div>
       <div class="relative mx-auto w-full max-w-7xl px-4 py-16">
         <div class="max-w-xl">
-          <p class="text-sm font-semibold uppercase tracking-widest text-accent">{{ s.title }}</p>
-          <h2 class="mt-3 text-4xl font-bold leading-tight md:text-5xl">{{ s.tagline|default:s.title }}</h2>
+          {% if s.tagline %}
+            <p class="text-sm font-semibold uppercase tracking-widest text-accent">{{ s.title }}</p>
+            <h2 class="mt-3 text-4xl font-bold leading-tight md:text-5xl">{{ s.tagline }}</h2>
+          {% else %}
+            <h2 class="text-4xl font-bold leading-tight md:text-5xl">{{ s.title }}</h2>
+          {% endif %}
           <p class="mt-5 text-lg text-white/90">{{ s.hero_text|default:s.summary }}</p>
           <div class="mt-8 flex flex-wrap gap-4">
             <a href="{% url 'services:detail' s.slug %}" class="rounded-md bg-accent px-6 py-3 font-medium hover:opacity-90">

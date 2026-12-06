@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | Alliage Services Congo{% endblock %}
+{% block meta_description %}Contactez Alliage Services Congo à Pointe-Noire : téléphone, WhatsApp, adresse et formulaire de contact.{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-night py-16 text-white md:py-20">
+  <div class="absolute inset-0 bg-linear-to-br from-night via-night to-violet/60"></div>
+  <div class="relative mx-auto max-w-7xl px-4 text-center">
+    <h1 class="text-4xl font-bold md:text-5xl">Nous <span class="text-accent">contacter</span></h1>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-white/85">
+      Une question, un projet ? Écrivez-nous ou appelez-nous, nous vous répondons rapidement.
+    </p>
+  </div>
+</section>
+
+<section class="bg-slate-50 py-14">
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 lg:grid-cols-5">
+
+    <!-- Coordonnées -->
+    <div class="space-y-4 lg:col-span-2">
+      <div class="flex items-start gap-4 rounded-xl bg-white p-5 shadow-sm">
+        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent/10 text-accent"><i class="fa-solid fa-phone"></i></span>
+        <div>
+          <p class="font-semibold">Téléphone</p>
+          <p class="text-sm text-night/70">
+            <a href="tel:+242{{ site.phone_1 }}" class="hover:text-accent">{{ site.phone_1 }}</a>
+            {% if site.phone_2 %} / <a href="tel:+242{{ site.phone_2 }}" class="hover:text-accent">{{ site.phone_2 }}</a>{% endif %}
+          </p>
+        </div>
+      </div>
+
+      {% if site.whatsapp %}
+      <div class="flex items-start gap-4 rounded-xl bg-white p-5 shadow-sm">
+        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-green-100 text-green-600"><i class="fa-brands fa-whatsapp text-xl"></i></span>
+        <div>
+          <p class="font-semibold">WhatsApp</p>
+          <p class="text-sm text-night/70"><a href="{{ site.whatsapp_url }}" target="_blank" rel="noopener" class="hover:text-accent">Écrivez-nous sur WhatsApp</a></p>
+        </div>
+      </div>
+      {% endif %}
+
+      {% if site.email %}
+      <div class="flex items-start gap-4 rounded-xl bg-white p-5 shadow-sm">
+        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent/10 text-accent"><i class="fa-solid fa-envelope"></i></span>
+        <div>
+          <p class="font-semibold">E-mail</p>
+          <p class="break-all text-sm text-night/70"><a href="mailto:{{ site.email }}" class="hover:text-accent">{{ site.email }}</a></p>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="flex items-start gap-4 rounded-xl bg-white p-5 shadow-sm">
+        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent/10 text-accent"><i class="fa-solid fa-location-dot"></i></span>
+        <div>
+          <p class="font-semibold">Adresse</p>
+          <p class="text-sm text-night/70">{{ site.address }}</p>
+        </div>
+      </div>
+
+      {% if site.facebook or site.linkedin %}
+      <div class="flex items-center gap-4 rounded-xl bg-white p-5 shadow-sm">
+        <p class="font-semibold">Suivez-nous</p>
+        <div class="flex gap-4 text-2xl text-night">
+          {% if site.facebook %}<a href="{{ site.facebook }}" aria-label="Facebook" class="hover:text-accent"><i class="fa-brands fa-facebook"></i></a>{% endif %}
+          {% if site.linkedin %}<a href="{{ site.linkedin }}" aria-label="LinkedIn" class="hover:text-accent"><i class="fa-brands fa-linkedin"></i></a>{% endif %}
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="rounded-xl bg-night p-5 text-white">
+        <p class="font-semibold">Besoin d'un devis ?</p>
+        <p class="mt-1 text-sm text-white/80">Décrivez votre projet, nous vous proposerons une solution adaptée.</p>
+        <a href="{% url 'contact:quote' %}" class="mt-4 inline-block rounded-md bg-accent px-5 py-2 text-sm font-medium hover:opacity-90">
+          Demander un devis <i class="fa-solid fa-arrow-right ml-1"></i></a>
+      </div>
+    </div>
+
+    <!-- Formulaire -->
+    <form method="post" class="rounded-xl bg-white p-6 shadow-sm lg:col-span-3">
+      {% csrf_token %}
+      <h2 class="text-xl font-semibold">Envoyez-nous un message</h2>
+
+      {% for message in messages %}
+      <p role="status" class="mt-4 rounded-md bg-green-50 p-3 text-sm text-green-800">
+        <i class="fa-solid fa-circle-check mr-2"></i>{{ message }}</p>
+      {% endfor %}
+
+      <div class="hidden" aria-hidden="true">{{ form.website }}</div>
+
+      {% if form.errors %}
+      <p class="mt-4 rounded-md bg-red-50 p-3 text-sm text-red-700">Certains champs sont à corriger, voir ci-dessous.</p>
+      {% endif %}
+
+      <div class="mt-5 space-y-4">
+        <div class="grid gap-4 md:grid-cols-2">
+          {% include "components/field.html" with field=form.name %}
+          {% include "components/field.html" with field=form.email %}
+        </div>
+        {% include "components/field.html" with field=form.subject %}
+        {% include "components/field.html" with field=form.message %}
+      </div>
+
+      <button type="submit" class="mt-6 rounded-md bg-night px-8 py-3 font-medium text-white hover:bg-violet">
+        <i class="fa-solid fa-paper-plane mr-2"></i>Envoyer le message
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- Carte -->
+<section class="bg-white pb-14">
+  <div class="mx-auto max-w-7xl px-4">
+    <h2 class="mb-6 text-center text-2xl font-bold">Nous <span class="text-accent">trouver</span></h2>
+    <iframe title="Carte de Pointe-Noire" loading="lazy"
+            class="h-80 w-full rounded-xl border border-slate-200"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=11.80%2C-4.83%2C11.94%2C-4.72&amp;layer=mapnik&amp;marker=-4.7692%2C11.8664"></iframe>
+  </div>
+</section>
+{% endblock %}

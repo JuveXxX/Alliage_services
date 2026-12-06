@@ -16,6 +16,13 @@ class Service(models.Model):
     solutions_title = models.CharField("Titre des prestations (| avant la partie orange)", max_length=120, blank=True)
     cta_title = models.CharField("Titre du bandeau final", max_length=120, blank=True)
     cta_text = models.CharField("Texte du bandeau final", max_length=200, blank=True)
+    presentation = models.TextField("Présentation", blank=True)
+    checklist_title = models.CharField("Titre de la liste", max_length=80,
+                                       blank=True, default="Services inclus")
+    benefits_subtitle = models.CharField("Sous-titre des enjeux", max_length=200, blank=True)
+    solutions_subtitle = models.CharField("Sous-titre des prestations", max_length=200, blank=True)
+    steps_title = models.CharField("Titre des étapes (| avant la partie orange)", max_length=120, blank=True)
+    steps_subtitle = models.CharField("Sous-titre des étapes", max_length=200, blank=True)
 
     class Meta:
         ordering = ["order"]
@@ -36,6 +43,10 @@ class Service(models.Model):
     @property
     def solutions_parts(self):
         return self._split(self.solutions_title)
+
+    @property
+    def steps_parts(self):
+        return self._split(self.steps_title)
 
 
 class SubService(models.Model):
@@ -98,6 +109,16 @@ class Environment(models.Model):
     title = models.CharField(max_length=100)
     description = models.CharField(max_length=200, blank=True)
     image = models.ImageField(upload_to="environments/", blank=True)
+    order = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order"]
+
+
+class ChecklistItem(models.Model):
+    service = models.ForeignKey(Service, related_name="checklist",
+                                on_delete=models.CASCADE)
+    text = models.CharField(max_length=200)
     order = models.PositiveSmallIntegerField(default=0)
 
     class Meta:

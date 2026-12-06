@@ -141,3 +141,5 @@ MEDIA_ROOT = BASE_DIR / "media"
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL",
                          default="Alliage Services Congo <no-reply@alliage-services-congo.cg>")
 QUOTE_RECIPIENTS = env.list("QUOTE_RECIPIENTS", default=[])
+
+CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])

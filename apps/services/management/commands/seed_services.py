@@ -4,7 +4,7 @@ from apps.services.models import Service
 DATA = [
     ("Sécurité électronique", "securite-electronique", "fa-solid fa-shield-halved",
      "Vidéosurveillance, contrôle d'accès, alarmes et systèmes de sécurité.", True),
-    ("Informatique & Microsoft 365", "informatique-microsoft-365", "fa-solid fa-laptop",
+    ("Microsoft 365", "microsoft-365", "fa-solid fa-laptop",
      "Conseil, installation, support et solutions collaboratives.", True),
     ("Logiciels & sites web", "logiciels-sites-web", "fa-solid fa-code",
      "Développement sur mesure et solutions digitales.", True),

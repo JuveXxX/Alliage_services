@@ -1,27 +1,27 @@
-
-
 {% load static %}
+{% with ns=request.resolver_match.namespace name=request.resolver_match.url_name %}
 <header class="sticky top-0 z-40 bg-night text-white">
   <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
-    <a href="{% url 'core:home' %}">
+    <a href="{% url 'core:home' %}" aria-label="Alliage Services Congo, accueil">
       <img src="{% static 'images/asc-logo-blanc.svg' %}" alt="Alliage Services Congo" class="h-10 w-auto">
     </a>
-    <nav class="hidden items-center gap-6 text-sm md:flex">
-      <a href="{% url 'core:home' %}" class="hover:text-accent">Accueil</a>
-      <a href="#" class="hover:text-accent">À propos</a>
-      <a href="#" class="hover:text-accent">Nos services</a>
-      <a href="#" class="hover:text-accent">Nos packs</a>
-      <a href="#" class="hover:text-accent">Contact</a>
+    <nav class="hidden items-center gap-6 text-sm md:flex" aria-label="Navigation principale">
+      <a href="{% url 'core:home' %}" class="hover:text-accent {% if name == 'home' %}text-accent{% endif %}">Accueil</a>
+      <a href="{% url 'core:about' %}" class="hover:text-accent {% if name == 'about' %}text-accent{% endif %}">À propos</a>
+      <a href="{% url 'services:list' %}" class="hover:text-accent {% if ns == 'services' %}text-accent{% endif %}">Nos services</a>
+      <a href="{% url 'core:packs' %}" class="hover:text-accent {% if name == 'packs' %}text-accent{% endif %}">Nos packs</a>
+      <a href="{% url 'contact:contact' %}" class="hover:text-accent {% if name == 'contact' %}text-accent{% endif %}">Contact</a>
       <a href="{% url 'contact:quote' %}" class="rounded-md bg-accent px-4 py-2 font-medium hover:opacity-90">Demander un devis</a>
     </nav>
-    <button id="menu-btn" class="md:hidden text-2xl" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    <button id="menu-btn" class="text-2xl md:hidden" aria-label="Ouvrir le menu"><i class="fa-solid fa-bars"></i></button>
   </div>
-  <nav id="mobile-menu" class="hidden flex-col gap-3 border-t border-white/10 px-4 py-4 text-sm md:hidden">
+  <nav id="mobile-menu" class="hidden flex-col gap-3 border-t border-white/10 px-4 py-4 text-sm md:hidden" aria-label="Navigation mobile">
     <a href="{% url 'core:home' %}">Accueil</a>
-    <a href="#">À propos</a>
-    <a href="#">Nos services</a>
-    <a href="#">Nos packs</a>
-    <a href="#">Contact</a>
+    <a href="{% url 'core:about' %}">À propos</a>
+    <a href="{% url 'services:list' %}">Nos services</a>
+    <a href="{% url 'core:packs' %}">Nos packs</a>
+    <a href="{% url 'contact:contact' %}">Contact</a>
     <a href="{% url 'contact:quote' %}" class="rounded-md bg-accent px-4 py-2 text-center font-medium">Demander un devis</a>
   </nav>
 </header>
+{% endwith %}

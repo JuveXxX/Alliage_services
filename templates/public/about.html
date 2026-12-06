@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}À propos | Alliage Services Congo{% endblock %}
+{% block meta_description %}Alliage Services Congo SARL est une société multiservices basée à Pointe-Noire : solutions techniques, numériques, industrielles et services aux entreprises.{% endblock %}
+
+{% block content %}
+<!-- Bandeau -->
+<section class="relative overflow-hidden bg-night py-16 text-white md:py-24">
+  <div class="absolute inset-0 bg-linear-to-br from-night via-night to-violet/60"></div>
+  <div class="relative mx-auto max-w-7xl px-4">
+    <nav class="text-xs text-white/70" aria-label="Fil d'Ariane">
+      <a href="{% url 'core:home' %}" class="hover:text-white">Accueil</a> &rsaquo;
+      <span class="text-accent">À propos</span>
+    </nav>
+    <h1 class="mt-6 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">
+      À propos d'<span class="text-accent">Alliage Services Congo</span>
+    </h1>
+    <p class="mt-5 max-w-2xl text-lg text-white/85">
+      Des compétences réunies pour bâtir, sécuriser et faire avancer vos projets.
+    </p>
+  </div>
+</section>
+
+<!-- Présentation -->
+{% if site.about_text %}
+<section class="bg-white py-14">
+  <div data-reveal class="mx-auto max-w-3xl px-4 text-center">
+    <h2 class="text-3xl font-bold">Qui <span class="text-accent">sommes-nous</span> ?</h2>
+    <div class="mt-5 space-y-4 text-lg leading-relaxed text-night/80">{{ site.about_text|linebreaks }}</div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Domaines d'expertise -->
+{% if domains %}
+<section class="bg-slate-50 py-14">
+  <div class="mx-auto max-w-7xl px-4">
+    <h2 class="text-center text-3xl font-bold">Nos domaines <span class="text-accent">d'expertise</span></h2>
+    <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {% for d in domains %}
+      <li data-reveal class="flex items-center gap-3 rounded-lg bg-white px-4 py-3 shadow-sm">
+        <i class="fa-solid fa-circle-check text-accent"></i><span>{{ d.title }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+<!-- Mission et vision -->
+{% if site.mission or site.vision %}
+<section class="bg-white py-14">
+  <div class="mx-auto grid max-w-7xl gap-6 px-4 md:grid-cols-2">
+    {% if site.mission %}
+    <article data-reveal class="rounded-xl bg-night p-8 text-white">
+      <i class="fa-solid fa-bullseye text-3xl text-accent"></i>
+      <h2 class="mt-4 text-2xl font-bold">Notre mission</h2>
+      <p class="mt-3 text-white/85">{{ site.mission }}</p>
+    </article>
+    {% endif %}
+    {% if site.vision %}
+    <article data-reveal class="rounded-xl bg-violet p-8 text-white">
+      <i class="fa-solid fa-eye text-3xl text-accent"></i>
+      <h2 class="mt-4 text-2xl font-bold">Notre vision</h2>
+      <p class="mt-3 text-white/90">{{ site.vision }}</p>
+    </article>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Pourquoi nous choisir -->
+{% if why %}
+<section class="bg-slate-50 py-14">
+  <div class="mx-auto max-w-7xl px-4">
+    <h2 class="text-center text-3xl font-bold">Pourquoi choisir <span class="text-accent">Alliage Services Congo</span> ?</h2>
+    <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {% for w in why %}
+      <article data-reveal class="flex items-start gap-4 rounded-xl bg-white p-6 shadow-sm">
+        <span class="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-accent/10 text-xl text-accent">
+          <i class="{{ w.icon|default:'fa-solid fa-check' }}"></i>
+        </span>
+        <p class="font-medium">{{ w.title }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Clients cibles -->
+{% if clients %}
+<section class="bg-white py-14">
+  <div class="mx-auto max-w-4xl px-4 text-center">
+    <h2 class="text-3xl font-bold">Nos clients <span class="text-accent">cibles</span></h2>
+    <ul class="mt-8 flex flex-wrap justify-center gap-3">
+      {% for c in clients %}
+      <li class="rounded-full border border-slate-200 bg-slate-50 px-5 py-2 text-sm">{{ c.title }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+<!-- Valeurs -->
+{% if values %}
+<section class="bg-slate-50 py-14">
+  <div class="mx-auto max-w-7xl px-4">
+    <h2 class="text-center text-3xl font-bold">Nos <span class="text-accent">valeurs</span></h2>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {% for v in values %}
+      <article data-reveal class="rounded-xl bg-white p-6 text-center shadow-sm">
+        <i class="{{ v.icon|default:'fa-solid fa-star' }} text-3xl text-accent"></i>
+        <h3 class="mt-3 font-semibold">{{ v.title }}</h3>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Appel à l'action -->
+<section class="bg-linear-to-r from-violet via-violet to-night text-white">
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 py-10 md:flex-row">
+    <h2 class="text-3xl font-bold md:text-4xl">Parlons de votre projet</h2>
+    <p class="max-w-sm text-sm text-white/90">Une équipe à votre écoute pour étudier vos besoins et vous proposer la meilleure solution.</p>
+    <a href="{% url 'contact:quote' %}" class="rounded-md bg-accent px-6 py-3 font-medium hover:opacity-90">
+      Demander un devis <i class="fa-solid fa-arrow-right ml-1"></i></a>
+  </div>
+</section>
+{% endblock %}

@@ -15,7 +15,6 @@
     <nav class="text-xs text-white/70">
       <a href="{% url 'core:home' %}" class="hover:text-white">Accueil</a> &rsaquo;
       <a href="{% url 'services:list' %}" class="hover:text-white">Nos services</a> &rsaquo;
-      <span class="text-accent">{{ service.title }}</span>
     </nav>
     <div class="mt-8 max-w-xl">
       <p class="text-sm font-semibold uppercase tracking-widest text-accent">{{ service.title }}</p>
@@ -29,12 +28,38 @@
   </div>
 </section>
 
+{% if service.presentation or service.checklist.all %}
+<section class="bg-white py-14">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 md:grid-cols-2">
+    {% if service.presentation %}
+    <div>
+      <h2 class="text-3xl font-bold">Présentation</h2>
+      <p class="mt-4 leading-relaxed text-night/80">{{ service.presentation }}</p>
+    </div>
+    {% endif %}
+    {% if service.checklist.all %}
+    <div>
+      <h2 class="text-3xl font-bold">{{ service.checklist_title|default:"Services inclus" }}</h2>
+      <ul class="mt-4 space-y-3">
+        {% for item in service.checklist.all %}
+        <li class="flex items-start gap-3">
+          <i class="fa-solid fa-circle-check mt-1 text-accent"></i><span>{{ item.text }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
 <!-- Enjeux -->
 {% if service.benefits.all %}
 <section class="bg-white py-12">
   <div class="mx-auto max-w-7xl px-4">
     {% if service.benefits_title %}
     <h2 class="text-center text-3xl font-bold">{{ service.benefits_parts.0 }} <span class="text-accent">{{ service.benefits_parts.1 }}</span></h2>
+      {% if service.benefits_subtitle %}<p class="mt-2 text-center text-sm text-night/70">{{ service.benefits_subtitle }}</p>{% endif %}
     {% endif %}
     <div class="mt-8 grid gap-6 md:grid-cols-3 md:divide-x md:divide-slate-200">
       {% for b in service.benefits.all %}
@@ -53,6 +78,7 @@
 <section class="bg-slate-50 py-14">
   <div class="mx-auto max-w-7xl px-4">
     <h2 class="text-center text-3xl font-bold">
+      {% if service.solutions_subtitle %}<p class="mt-2 text-center text-sm text-night/70">{{ service.solutions_subtitle }}</p>{% endif %}
       {% if service.solutions_title %}{{ service.solutions_parts.0 }} <span class="text-accent">{{ service.solutions_parts.1 }}</span>
       {% else %}Nos <span class="text-accent">prestations</span>{% endif %}
     </h2>

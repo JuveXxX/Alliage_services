@@ -15,7 +15,7 @@ HEROES = {
     "maintenance-ingenierie": "maintenance-pompe.jpg",
     "plomberie-climatisation": "climatisation-technicien.jpg",
     "batiment-travaux-publics": "btp-chantier-grues.jpg",
-    "mise-a-disposition-personnel": "personnel-entretien.jpg",
+    "hygiene-nettoyage-entretien": "personnel-entretien.jpg",
 }
 
 

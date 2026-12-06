@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Nos packs | Alliage Services Congo{% endblock %}
+{% block meta_description %}Pour chaque domaine (sécurité, informatique, énergie, BTP, maintenance, logistique), découvrez ce que nous pouvons réaliser pour vous.{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-night py-16 text-white md:py-20">
+  <div class="absolute inset-0 bg-linear-to-br from-night via-night to-violet/60"></div>
+  <div class="relative mx-auto max-w-7xl px-4 text-center">
+    <h1 class="text-4xl font-bold md:text-5xl">Nos <span class="text-accent">packs</span></h1>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-white/85">
+      Pour chaque domaine d'activité, découvrez ce que nous pouvons réaliser pour vous.
+    </p>
+  </div>
+</section>
+
+<section class="bg-slate-50 py-14">
+  <div class="mx-auto grid max-w-7xl gap-6 px-4 md:grid-cols-2 lg:grid-cols-3">
+    {% for s in services %}
+    <article data-reveal class="flex flex-col rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
+      <div class="flex items-center gap-3">
+        <span class="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-accent/10 text-xl text-accent">
+          <i class="{{ s.icon }}"></i>
+        </span>
+        <h2 class="text-lg font-semibold leading-snug">{{ s.title }}</h2>
+      </div>
+      <p class="mt-3 text-sm text-night/70">{{ s.summary }}</p>
+
+      {% if s.subservices.all %}
+      <ul class="mt-4 space-y-2 text-sm">
+        {% for sub in s.subservices.all %}
+        <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-xs text-accent"></i><span>{{ sub.title }}</span></li>
+        {% endfor %}
+      </ul>
+      {% elif s.checklist.all %}
+      <ul class="mt-4 space-y-2 text-sm">
+        {% for item in s.checklist.all|slice:":6" %}
+        <li class="flex items-start gap-2"><i class="fa-solid fa-check mt-1 text-xs text-accent"></i><span>{{ item.text }}</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      <div class="mt-auto flex flex-wrap items-center gap-3 pt-6">
+        <a href="{% url 'services:detail' s.slug %}" class="text-sm font-medium hover:text-accent">
+          Découvrir <i class="fa-solid fa-arrow-right text-xs"></i></a>
+        <a href="{% url 'contact:quote' %}?service={{ s.slug }}"
+           class="ml-auto rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:opacity-90">Demander un devis</a>
+      </div>
+    </article>
+    {% empty %}
+    <p class="col-span-full text-center text-night/60">Aucun pack pour le moment.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="bg-linear-to-r from-violet via-violet to-night text-white">
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 py-10 md:flex-row">
+    <div>
+      <h2 class="text-3xl font-bold">Un besoin particulier ?</h2>
+      <p class="mt-1 text-sm text-white/90">Décrivez votre projet, nous vous proposerons une solution adaptée.</p>
+    </div>
+    <a href="{% url 'contact:quote' %}" class="rounded-md bg-accent px-6 py-3 font-medium hover:opacity-90">
+      Demander un devis <i class="fa-solid fa-arrow-right ml-1"></i></a>
+  </div>
+</section>
+{% endblock %}
